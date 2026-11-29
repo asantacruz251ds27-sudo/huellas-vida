@@ -6,22 +6,23 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('bloque_horarios', function (Blueprint $table) {
+        Schema::create('bloques_horarios', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('veterinario_id')->constrained('veterinarios')->cascadeOnDelete();
+            $table->unsignedTinyInteger('dia_semana');
+            $table->time('hora_inicio');
+            $table->time('hora_fin');
+            $table->boolean('activo')->default(true);
             $table->timestamps();
+
+            $table->index(['veterinario_id', 'dia_semana']);
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('bloque_horarios');
+        Schema::dropIfExists('bloques_horarios');
     }
 };

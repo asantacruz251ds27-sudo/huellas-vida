@@ -6,22 +6,20 @@ use Illuminate\Support\Facades\Schema;
 
 return new class extends Migration
 {
-    /**
-     * Run the migrations.
-     */
     public function up(): void
     {
-        Schema::create('atencions', function (Blueprint $table) {
+        Schema::create('atenciones', function (Blueprint $table) {
             $table->id();
+            $table->foreignId('cita_id')->unique()->constrained('citas')->restrictOnDelete();
+            $table->text('diagnostico');
+            $table->text('tratamiento')->nullable();
+            $table->text('observaciones')->nullable();
             $table->timestamps();
         });
     }
 
-    /**
-     * Reverse the migrations.
-     */
     public function down(): void
     {
-        Schema::dropIfExists('atencions');
+        Schema::dropIfExists('atenciones');
     }
 };
