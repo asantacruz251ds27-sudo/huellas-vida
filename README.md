@@ -16,4 +16,27 @@ Proyecto integrador de DSI406 Tecnología Backend (Laravel + PostgreSQL).
 7. `php artisan migrate`
 8. `php artisan serve`
 
+## Datos de prueba (Guía 02)
+
+Comando para reconstruir y poblar la base de datos:
+
+```bash
+php artisan migrate:fresh --seed
+```
+
+| Usuario | Rol | Contraseña |
+| :--- | :--- | :--- |
+| `admin@huellasvida.test` | `administrador` | `password` |
+| `veterinario@huellasvida.test` | `veterinario` | `password` |
+| `recepcion@huellasvida.test` | `recepcion` | `password` |
+
+### Reglas de negocio verificadas a nivel de base de datos
+* **RN01 (DNI único):** Restricción `UNIQUE` en `propietarios.dni` y `veterinarios.dni` (`SQLSTATE[23505]`).
+* **RF07 (Integridad referencial):** Llaves foráneas con `restrictOnDelete()` en `mascotas`, `citas` y `atenciones` (`SQLSTATE[23503]`).
+* **RN05 (Una atención por cita):** Restricción `UNIQUE` en `atenciones.cita_id` (`SQLSTATE[23505]`).
+* **RF12 (Estados válidos):** Restricción `CHECK` en `citas.estado` y `users.rol` (`SQLSTATE[23514]`).
+
+
 Autor: Angel Santa Cruz
+
+
