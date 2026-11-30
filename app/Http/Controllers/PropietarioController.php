@@ -40,9 +40,9 @@ class PropietarioController extends Controller
 
     public function store(StorePropietarioRequest $request)
     {
-        Propietario::create($request->validated());
+        $propietario = Propietario::create($request->validated());
 
-        return redirect()->route('propietarios.index')
+        return redirect()->route('propietarios.show', $propietario)
             ->with('ok', 'Propietario registrado correctamente.');
     }
 
@@ -51,23 +51,28 @@ class PropietarioController extends Controller
      */
     public function show(Propietario $propietario)
     {
-        //
+        $propietario->load('mascotas');
+
+        $citas = $propietario->citas()
+            ->with(['mascota', 'veterinario'])
+            ->latest('fecha_hora')
+            ->take(5)
+            ->get();
+
+        return view('propietarios.show', compact('propietario', 'citas'));
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Propietario $propietario)
     {
-        //
+        return view('propietarios.edit', compact('propietario'));
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdatePropietarioRequest $request, Propietario $propietario)
     {
-        //
+        $propietario->update($request->validated());
+
+        return redirect()->route('propietarios.show', $propietario)
+            ->with('ok', 'Datos del propietario actualizados.');
     }
 
     /**
