@@ -2,18 +2,32 @@
 
 namespace App\Http\Controllers;
 
-use App\Models\Propietario;
 use App\Http\Requests\StorePropietarioRequest;
 use App\Http\Requests\UpdatePropietarioRequest;
+use App\Models\Propietario;
+use Illuminate\Http\Request;
 
 class PropietarioController extends Controller
 {
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $buscar = trim($request->input('buscar', ''));
+
+        $propietarios = Propietario::query()
+            ->withCount('mascotas')
+            ->when($buscar, function ($consulta, $buscar) {
+                $consulta->where('dni', 'like', "$buscar%")
+                         ->orWhere('apellidos', 'ilike', "%$buscar%");
+            })
+            ->orderBy('apellidos')
+            ->orderBy('nombres')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('propietarios.index', compact('propietarios', 'buscar'));
     }
 
     /**
