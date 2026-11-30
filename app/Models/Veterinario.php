@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
@@ -15,6 +16,27 @@ class Veterinario extends Model
         'user_id', 'dni', 'nombres', 'apellidos',
         'especialidad', 'colegiatura', 'telefono', 'activo',
     ];
+
+    public const ESPECIALIDADES = [
+        'Medicina General Veterinaria',
+        'Cirugía Veterinaria',
+        'Dermatología Animal',
+        'Vacunación y Prevención',
+        'Odontología Veterinaria',
+    ];
+
+    public function scopeActivos(Builder $consulta): void
+    {
+        $consulta->where('activo', true);
+    }
+
+    public function scopeDeEspecialidad(Builder $consulta, ?string $especialidad): void
+    {
+        if ($especialidad) {
+            $consulta->where('especialidad', $especialidad);
+        }
+    }
+
 
     protected function casts(): array
     {

@@ -10,6 +10,8 @@
         .aviso-ok    { border-left: 6px solid #2f7d52; }
         .aviso-error { border-left: 6px solid #b3261e; }
         .acciones    { display: flex; gap: 1rem; align-items: center; }
+        .estado-activo   { background: #e6f2ea; color: #2f7d52; }
+        .estado-inactivo { background: #f6e3e3; color: #b3261e; }
     </style>
 
 </head>
@@ -21,7 +23,7 @@
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('propietarios.index') }}">Propietarios</a></li>
                 <li><a href="#">Mascotas</a></li>
-                <li><a href="#">Veterinarios</a></li>
+                <li><a href="{{ route('veterinarios.index') }}">Veterinarios</a></li>
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
             </ul>

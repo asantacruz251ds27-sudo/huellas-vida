@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use Illuminate\Http\Request;
 use App\Models\Veterinario;
 use App\Http\Requests\StoreVeterinarioRequest;
 use App\Http\Requests\UpdateVeterinarioRequest;
@@ -11,9 +12,30 @@ class VeterinarioController extends Controller
     /**
      * Display a listing of the resource.
      */
-    public function index()
+    public function index(Request $request)
     {
-        //
+        $buscar       = trim($request->input('buscar', ''));
+        $especialidad = $request->input('especialidad');
+        $estado       = $request->input('estado', 'activos');
+
+        $veterinarios = Veterinario::query()
+            ->deEspecialidad($especialidad)
+            ->when($estado === 'activos', fn ($q) => $q->activos())
+            ->when($estado === 'inactivos', fn ($q) => $q->where('activo', false))
+            ->when($buscar, function ($q, $buscar) {
+                $q->where(function ($q) use ($buscar) {
+                    $q->where('apellidos', 'ilike', "%$buscar%")
+                      ->orWhere('dni', 'like', "$buscar%")
+                      ->orWhere('colegiatura', 'ilike', "%$buscar%");
+                });
+            })
+            ->withCount('citas')
+            ->orderBy('apellidos')
+            ->paginate(10)
+            ->withQueryString();
+
+        return view('veterinarios.index',
+            compact('veterinarios', 'buscar', 'especialidad', 'estado'));
     }
 
     /**

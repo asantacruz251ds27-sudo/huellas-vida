@@ -2,6 +2,7 @@
 
 namespace Database\Factories;
 
+use App\Models\Veterinario;
 use Illuminate\Database\Eloquent\Factories\Factory;
 
 class VeterinarioFactory extends Factory
@@ -12,10 +13,7 @@ class VeterinarioFactory extends Factory
             'dni'          => fake()->unique()->numerify('########'),
             'nombres'      => fake()->firstName(),
             'apellidos'    => fake()->lastName() . ' ' . fake()->lastName(),
-            'especialidad' => fake()->randomElement([
-                'Medicina General Veterinaria', 'Cirugía Veterinaria',
-                'Dermatología Animal', 'Vacunación y Prevención', 'Odontología Veterinaria',
-            ]),
+            'especialidad' => fake()->randomElement(Veterinario::ESPECIALIDADES),
             'colegiatura'  => fake()->unique()->numerify('CMVP-#####'),
             'telefono'     => fake()->numerify('9########'),
             'activo'       => true,
