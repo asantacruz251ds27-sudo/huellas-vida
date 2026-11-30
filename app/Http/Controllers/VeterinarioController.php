@@ -78,23 +78,34 @@ class VeterinarioController extends Controller
      */
     public function show(Veterinario $veterinario)
     {
-        //
+        $proximas = $veterinario->citas()
+            ->with(['mascota.propietario'])
+            ->where('fecha_hora', '>=', now())
+            ->whereIn('estado', ['pendiente', 'confirmada'])
+            ->orderBy('fecha_hora')
+            ->take(10)
+            ->get();
+
+        return view('veterinarios.show', [
+            'veterinario' => $veterinario->load('user'),
+            'proximas'    => $proximas,
+        ]);
     }
 
-    /**
-     * Show the form for editing the specified resource.
-     */
     public function edit(Veterinario $veterinario)
     {
-        //
+        return view('veterinarios.edit', [
+            'veterinario' => $veterinario,
+            'cuentas'     => $this->cuentasDisponibles($veterinario),
+        ]);
     }
 
-    /**
-     * Update the specified resource in storage.
-     */
     public function update(UpdateVeterinarioRequest $request, Veterinario $veterinario)
     {
-        //
+        $veterinario->update($request->validated());
+
+        return redirect()->route('veterinarios.show', $veterinario)
+            ->with('ok', 'Datos del veterinario actualizados.');
     }
 
     /**

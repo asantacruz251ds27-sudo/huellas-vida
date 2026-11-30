@@ -2,28 +2,33 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Contracts\Validation\ValidationRule;
-use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
-class UpdateVeterinarioRequest extends FormRequest
+class UpdateVeterinarioRequest extends StoreVeterinarioRequest
 {
-    /**
-     * Determine if the user is authorized to make this request.
-     */
-    public function authorize(): bool
-    {
-        return false;
-    }
-
-    /**
-     * Get the validation rules that apply to the request.
-     *
-     * @return array<string, ValidationRule|array<mixed>|string>
-     */
     public function rules(): array
     {
-        return [
-            //
+        $reglas = parent::rules();
+        $id = $this->route('veterinario');
+
+        $reglas['dni'] = [
+            'required',
+            'digits:8',
+            Rule::unique('veterinarios', 'dni')->ignore($id),
         ];
+
+        $reglas['colegiatura'] = [
+            'required',
+            'regex:/^CMVP-\d{4,6}$/',
+            Rule::unique('veterinarios', 'colegiatura')->ignore($id),
+        ];
+
+        $reglas['user_id'] = [
+            'nullable',
+            Rule::unique('veterinarios', 'user_id')->ignore($id),
+            Rule::exists('users', 'id')->where('rol', 'veterinario'),
+        ];
+
+        return $reglas;
     }
 }
