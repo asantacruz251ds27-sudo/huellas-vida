@@ -35,15 +35,15 @@ class PropietarioController extends Controller
      */
     public function create()
     {
-        //
+        return view('propietarios.create', ['propietario' => new Propietario()]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StorePropietarioRequest $request)
     {
-        //
+        Propietario::create($request->validated());
+
+        return redirect()->route('propietarios.index')
+            ->with('ok', 'Propietario registrado correctamente.');
     }
 
     /**
