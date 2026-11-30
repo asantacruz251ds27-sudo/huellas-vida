@@ -80,6 +80,16 @@ class PropietarioController extends Controller
      */
     public function destroy(Propietario $propietario)
     {
-        //
+        if ($propietario->mascotas()->exists() || $propietario->citas()->exists()) {
+            return back()->with(
+                'error',
+                'No se puede eliminar: el propietario tiene mascotas o citas registradas.'
+            );
+        }
+
+        $propietario->delete();
+
+        return redirect()->route('propietarios.index')
+            ->with('ok', 'Propietario eliminado.');
     }
 }

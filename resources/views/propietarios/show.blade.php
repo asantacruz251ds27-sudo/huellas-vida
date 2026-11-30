@@ -35,6 +35,12 @@
 
     <div class="acciones">
         <a href="{{ route('propietarios.edit', $propietario) }}" role="button">Editar</a>
+        <form method="POST" action="{{ route('propietarios.destroy', $propietario) }}"
+              onsubmit="return confirm('¿Eliminar a este propietario?')">
+            @csrf
+            @method('DELETE')
+            <button type="submit" class="secondary">Eliminar</button>
+        </form>
         <a href="{{ route('propietarios.index') }}">Volver al listado</a>
     </div>
 @endsection
