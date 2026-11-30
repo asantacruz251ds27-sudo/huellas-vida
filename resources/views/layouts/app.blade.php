@@ -22,7 +22,7 @@
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
                 <li><a href="{{ route('propietarios.index') }}">Propietarios</a></li>
-                <li><a href="#">Mascotas</a></li>
+                <li><a href="{{ route('mascotas.index') }}">Mascotas</a></li>
                 <li><a href="{{ route('veterinarios.index') }}">Veterinarios</a></li>
                 <li><a href="#">Citas</a></li>
                 <li><a href="#">Atenciones</a></li>
