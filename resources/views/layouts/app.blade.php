@@ -12,7 +12,7 @@
             <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
             <ul>
                 <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                <li><a href="#">Propietarios</a></li>
+                <li><a href="{{ route('propietarios.index') }}">Propietarios</a></li>
                 <li><a href="#">Mascotas</a></li>
                 <li><a href="#">Veterinarios</a></li>
                 <li><a href="#">Citas</a></li>
