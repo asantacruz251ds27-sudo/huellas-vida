@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Models\User;
 use Illuminate\Http\Request;
 use App\Models\Veterinario;
 use App\Http\Requests\StoreVeterinarioRequest;
@@ -43,15 +44,33 @@ class VeterinarioController extends Controller
      */
     public function create()
     {
-        //
+        return view('veterinarios.create', [
+            'veterinario' => new Veterinario(),
+            'cuentas'     => $this->cuentasDisponibles(),
+        ]);
     }
 
-    /**
-     * Store a newly created resource in storage.
-     */
     public function store(StoreVeterinarioRequest $request)
     {
-        //
+        Veterinario::create($request->validated());
+
+        return redirect()->route('veterinarios.index')
+            ->with('ok', 'Veterinario registrado correctamente.');
+    }
+
+    // Cuentas de rol veterinario que aún no tienen ficha
+    // (más la del propio veterinario, cuando se edita)
+    private function cuentasDisponibles(?Veterinario $veterinario = null)
+    {
+        return User::where('rol', 'veterinario')
+            ->where(function ($q) use ($veterinario) {
+                $q->whereDoesntHave('veterinario');
+                if ($veterinario?->user_id) {
+                    $q->orWhere('id', $veterinario->user_id);
+                }
+            })
+            ->orderBy('name')
+            ->get();
     }
 
     /**
