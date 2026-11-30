@@ -112,4 +112,26 @@ class VeterinarioController extends Controller
      * Remove the specified resource from storage.
      */
     
+    public function cambiarEstado(Veterinario $veterinario)
+    {
+        $veterinario->update(['activo' => ! $veterinario->activo]);
+
+        if ($veterinario->activo) {
+            return back()->with('ok', 'Veterinario activado.');
+        }
+
+        $pendientes = $veterinario->citas()
+            ->where('fecha_hora', '>=', now())
+            ->whereIn('estado', ['pendiente', 'confirmada'])
+            ->count();
+
+        $aviso = 'Veterinario desactivado: ya no recibirá nuevas citas (RN04).';
+        if ($pendientes > 0) {
+            $aviso .= " Tiene $pendientes citas próximas por reprogramar.";
+        }
+
+        return back()->with('ok', $aviso);
+    }
+
+
 }

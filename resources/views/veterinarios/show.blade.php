@@ -29,6 +29,14 @@
 
     <div class="acciones">
         <a href="{{ route('veterinarios.edit', $veterinario) }}" role="button">Editar</a>
+        <form method="POST" action="{{ route('veterinarios.estado', $veterinario) }}"
+              onsubmit="return confirm('¿Cambiar el estado de este veterinario?')">
+            @csrf
+            @method('PATCH')
+            <button type="submit" class="secondary">
+                {{ $veterinario->activo ? 'Desactivar' : 'Activar' }}
+            </button>
+        </form>
         <a href="{{ route('veterinarios.index') }}">Volver al listado</a>
     </div>
 @endsection
