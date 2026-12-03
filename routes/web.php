@@ -42,6 +42,10 @@ Route::middleware('auth')->group(function () {
             ->only(['create', 'store', 'edit', 'update']);
         Route::resource('citas', CitaController::class)
             ->only(['create', 'store', 'edit', 'update']);
+
+        Route::resource('usuarios', UsuarioController::class)
+            ->parameters(['usuarios' => 'usuario'])
+            ->except(['show']);
     });
 
     // Administrador y veterinario
@@ -61,4 +65,6 @@ Route::middleware('auth')->group(function () {
     Route::resource('atenciones', AtencionController::class)
         ->parameters(['atenciones' => 'atencion'])
         ->only(['index', 'show']);
+
+    
 });
