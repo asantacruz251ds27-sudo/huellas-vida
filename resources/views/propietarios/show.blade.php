@@ -34,13 +34,17 @@
     @endforelse
 
     <div class="acciones">
-        <a href="{{ route('propietarios.edit', $propietario) }}" role="button">Editar</a>
-        <form method="POST" action="{{ route('propietarios.destroy', $propietario) }}"
-              onsubmit="return confirm('¿Eliminar a este propietario?')">
-            @csrf
-            @method('DELETE')
+        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+            <a href="{{ route('propietarios.edit', $propietario) }}" role="button">Editar</a>
+        @endif
+        @if (auth()->user()->tieneRol('administrador'))
+            <form method="POST" action="{{ route('propietarios.destroy', $propietario) }}"
+                onsubmit="return confirm('¿Eliminar a este propietario?')">
+        @csrf
+        @method('DELETE')
             <button type="submit" class="secondary">Eliminar</button>
-        </form>
+    </form>
+@endif
         <a href="{{ route('propietarios.index') }}">Volver al listado</a>
     </div>
 @endsection
