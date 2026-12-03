@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="es" data-theme="dark">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -7,11 +7,85 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
 <style>
-        .aviso-ok    { border-left: 6px solid #2f7d52; }
-        .aviso-error { border-left: 6px solid #b3261e; }
-        .acciones    { display: flex; gap: 1rem; align-items: center; }
-        .estado-activo   { background: #e6f2ea; color: #2f7d52; }
-        .estado-inactivo { background: #f6e3e3; color: #b3261e; }
+        :root,
+        [data-theme="dark"],
+        [data-theme="light"] {
+            --pico-primary: #7ca84b;
+            --pico-primary-background: #6c963e;
+            --pico-primary-border: #7ca84b;
+            --pico-primary-hover: #8fbd5a;
+            --pico-primary-hover-background: #7ca84b;
+            --pico-primary-hover-border: #8fbd5a;
+            --pico-primary-focus: rgba(124, 168, 75, 0.35);
+            --pico-primary-inverse: #ffffff;
+
+            --pico-secondary: #4fa8bd;
+            --pico-secondary-background: #3d92a6;
+            --pico-secondary-border: #4fa8bd;
+            --pico-secondary-hover: #7ec8d9;
+            --pico-secondary-hover-background: #4fa8bd;
+            --pico-secondary-hover-border: #7ec8d9;
+            --pico-secondary-inverse: #ffffff;
+        }
+
+        /* Fuerza el verde del logo en todos los botones principales */
+        button:not(.secondary):not(.outline),
+        [type="submit"]:not(.secondary):not(.outline),
+        [type="button"]:not(.secondary):not(.outline),
+        [role="button"]:not(.secondary):not(.outline) {
+            background-color: #6c963e !important;
+            border-color: #7ca84b !important;
+            color: #ffffff !important;
+        }
+
+        button:not(.secondary):not(.outline):hover,
+        [type="submit"]:not(.secondary):not(.outline):hover,
+        [type="button"]:not(.secondary):not(.outline):hover,
+        [role="button"]:not(.secondary):not(.outline):hover {
+            background-color: #7ca84b !important;
+            border-color: #8fbd5a !important;
+        }
+
+        /* Botones secundarios (como "Veterinarios" en el inicio) en tono celeste del logo */
+        button.secondary,
+        [role="button"].secondary {
+            background-color: #3d92a6 !important;
+            border-color: #4fa8bd !important;
+            color: #ffffff !important;
+        }
+
+        button.secondary:hover,
+        [role="button"].secondary:hover {
+            background-color: #4fa8bd !important;
+            border-color: #7ec8d9 !important;
+        }
+
+        /* Enlaces del menú superior y de tablas en celeste suave */
+        nav a,
+        table a {
+            color: #7ec8d9 !important;
+        }
+        nav a:hover,
+        table a:hover {
+            color: #b8e3ec !important;
+        }
+
+        /* Etiquetas de estado (<mark>) */
+        mark {
+            background-color: rgba(126, 200, 217, 0.2) !important;
+            color: #9be0ef !important;
+            border: 1px solid rgba(126, 200, 217, 0.45);
+            border-radius: 4px;
+            padding: 0.15rem 0.45rem;
+        }
+
+        /* Flechas de paginación de Laravel */
+        nav[role="navigation"] svg {
+            width: 1.25rem;
+            height: 1.25rem;
+            display: inline-block;
+            vertical-align: middle;
+        }
     </style>
 
 </head>
