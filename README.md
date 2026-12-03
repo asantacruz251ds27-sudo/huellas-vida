@@ -37,6 +37,37 @@ php artisan migrate:fresh --seed
 * **RF12 (Estados válidos):** Restricción `CHECK` en `citas.estado` y `users.rol` (`SQLSTATE[23514]`).
 
 
+## Autenticación y Roles (Guía 05)
+
+### Cuentas de prueba
+Todas las cuentas utilizan la contraseña **`password`**:
+
+| Rol | Nombre | Correo electrónico |
+| :--- | :--- | :--- |
+| Administrador | Administrador | `admin@huellasvida.test` |
+| Veterinario | Dra. Rosa Huamán | `veterinario@huellasvida.test` |
+| Recepción | Recepción | `recepcion@huellasvida.test` |
+
+### Matriz de permisos por rol
+
+| Acción / Módulo | Administrador | Veterinario | Recepción |
+| :--- | :---: | :---: | :---: |
+| Iniciar y cerrar sesión (`RF01`) | ✔ | ✔ | ✔ |
+| Gestionar Usuarios y Roles (`RF02`) | ✔ | ✖ | ✖ |
+| Gestionar Veterinarios (CRUD + estado) | ✔ | ✖ | ✖ |
+| Propietarios y Mascotas: Listar y Ver | ✔ | ✔ | ✔ |
+| Propietarios y Mascotas: Registrar y Editar | ✔ | ✖ | ✔ |
+| Propietarios y Mascotas: Eliminar | ✔ | ✖ | ✖ |
+| Citas: Listar y Ver | ✔ | ✔ | ✔ |
+| Citas: Registrar y Editar | ✔ | ✖ | ✔ |
+| Atenciones clínicas: Listar y Ver | ✔ | ✔ | ✔ |
+| Atenciones clínicas: Registrar y Editar | ✔ | ✔ | ✖ |
+
+
+
+
+
+
 Autor: Angel Santa Cruz
 
 
