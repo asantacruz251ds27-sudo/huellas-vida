@@ -4,6 +4,10 @@ use App\Http\Controllers\MascotaController;
 use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\VeterinarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\CitaController;
+
+Route::resource('citas', CitaController::class)->except(['destroy']);
+Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])->name('citas.estado');
 
 Route::get('/', function () {
     return view('inicio');
