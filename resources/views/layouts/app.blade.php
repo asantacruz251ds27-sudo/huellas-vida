@@ -25,7 +25,7 @@
                 <li><a href="{{ route('mascotas.index') }}">Mascotas</a></li>
                 <li><a href="{{ route('veterinarios.index') }}">Veterinarios</a></li>
                 <li><a href="{{ route('citas.index') }}">Citas</a></li>
-                <li><a href="#">Atenciones</a></li>
+                <li><a href="{{ route('atenciones.index') }}">Atenciones</a></li>
             </ul>
         </nav>
     </header>

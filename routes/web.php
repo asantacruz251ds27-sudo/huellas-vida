@@ -5,6 +5,7 @@ use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\VeterinarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\CitaController;
+use App\Http\Controllers\AtencionController;
 
 Route::resource('citas', CitaController::class)->except(['destroy']);
 Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])->name('citas.estado');
@@ -24,3 +25,7 @@ Route::patch('veterinarios/{veterinario}/estado', [VeterinarioController::class,
 Route::resource('mascotas', MascotaController::class)->except(['destroy']);
 Route::patch('mascotas/{mascota}/estado', [MascotaController::class, 'cambiarEstado'])
     ->name('mascotas.estado');
+
+Route::resource('atenciones', AtencionController::class)
+    ->parameters(['atenciones' => 'atencion'])
+    ->except(['destroy']);
