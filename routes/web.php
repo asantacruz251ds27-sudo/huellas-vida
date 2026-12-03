@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\SesionController;
 use App\Http\Controllers\MascotaController;
 use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\VeterinarioController;
@@ -29,3 +30,7 @@ Route::patch('mascotas/{mascota}/estado', [MascotaController::class, 'cambiarEst
 Route::resource('atenciones', AtencionController::class)
     ->parameters(['atenciones' => 'atencion'])
     ->except(['destroy']);
+
+Route::get('/login', [SesionController::class, 'create'])->name('login');
+Route::post('/login', [SesionController::class, 'store'])->name('login.store');
+Route::post('/logout', [SesionController::class, 'destroy'])->name('logout');
