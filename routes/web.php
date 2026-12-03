@@ -7,6 +7,7 @@ use App\Http\Controllers\PropietarioController;
 use App\Http\Controllers\SesionController;
 use App\Http\Controllers\VeterinarioController;
 use Illuminate\Support\Facades\Route;
+use App\Http\Controllers\UsuarioController;
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
