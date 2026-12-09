@@ -9,6 +9,15 @@ use App\Http\Controllers\VeterinarioController;
 use Illuminate\Support\Facades\Route;
 use App\Http\Controllers\UsuarioController;
 
+
+use App\Models\Atencion;
+use App\Models\Cita;
+use App\Models\Mascota;
+use App\Models\Propietario;
+use App\Models\User;
+use App\Models\Veterinario;
+
+
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
         ->name('login');
@@ -17,8 +26,24 @@ Route::middleware('guest')->group(function () {
         ->name('login.store');
 });
 
+
+
 Route::middleware('auth')->group(function () {
-    Route::get('/', fn () => view('inicio'))->name('inicio');
+    Route::get('/', function () {
+        $conteos = [
+            'propietarios' => Propietario::count(),
+            'mascotas'     => Mascota::count(),
+            'veterinarios' => Veterinario::count(),
+            'usuarios'     => User::count(),
+            'citas'        => Cita::count(),
+            'atenciones'   => Atencion::count(),
+        ];
+
+        return view('inicio', compact('conteos'));
+    })->name('inicio');
+
+
+
     Route::post('/logout', [SesionController::class, 'destroy'])
         ->name('logout');
 

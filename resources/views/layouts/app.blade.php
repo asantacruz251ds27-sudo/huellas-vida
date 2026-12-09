@@ -60,20 +60,65 @@
             border-color: #7ec8d9 !important;
         }
 
-        /* Enlaces del menú superior y de tablas en celeste suave */
-        nav a,
+        /* Enlaces de tablas en celeste suave */
         table a {
             color: #7ec8d9 !important;
         }
-        nav a:hover,
         table a:hover {
             color: #b8e3ec !important;
         }
 
-        /* Mantiene el título de la marca en blanco */
+        /* Mantiene el título de la marca en blanco y en una sola línea */
         nav a.marca-nav,
         nav a.marca-nav:hover {
             color: #f3f4f6 !important;
+            white-space: nowrap;
+        }
+
+        /* Evita que el nombre de usuario y rol se partan en 2 líneas */
+        header nav small {
+            white-space: nowrap;
+        }
+
+        /* Estilo de botones tipo píldora para los enlaces de navegación */
+        header nav ul.nav-links {
+            display: flex;
+            gap: 0.45rem;
+            align-items: center;
+            margin: 0;
+        }
+
+        header nav ul.nav-links li {
+            padding: 0;
+            margin: 0;
+        }
+
+        header nav ul.nav-links li a {
+            display: inline-block;
+            margin: 0 !important;
+            padding: 0.38rem 0.75rem !important;
+            border-radius: 0.5rem;
+            border: 1px solid rgba(255, 255, 255, 0.12);
+            background-color: rgba(255, 255, 255, 0.03);
+            color: #cbd5e1 !important;
+            font-size: 0.9rem;
+            font-weight: 500;
+            text-decoration: none;
+            transition: all 0.18s ease;
+        }
+
+        header nav ul.nav-links li a:hover {
+            background-color: rgba(124, 168, 75, 0.16);
+            border-color: rgba(124, 168, 75, 0.5);
+            color: #ffffff !important;
+        }
+
+        /* Estado activo del botón según la ruta actual */
+        header nav ul.nav-links li a.activo {
+            background-color: #6c963e;
+            border-color: #7ca84b;
+            color: #ffffff !important;
+            font-weight: 600;
         }
 
         /* Etiquetas de estado (<mark>) */
@@ -102,27 +147,24 @@
         <nav>
             <ul>
                 <li>
-                    <a href="{{ route('inicio') }}" class="marca-nav" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
-                        <strong>{{ config('app.name') }}</strong>
-                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#6b5b7b" aria-hidden="true">
-                            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
-                            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
-                        </svg>
-                    </a>
+                    <a href="{{ route('inicio') }}" class="marca-nav" style="text-decoration: none; display: inline-flex; flex-direction: column; align-items: center; justify-content: center; padding: 0; line-height: 1.1;">
+    <img src="{{ asset('img/HUELLAS_&_VIDA-LOGO.png') }}" alt="Logo Huellas & Vida" style="width: 160px; height: 160px; max-height: none; object-fit: contain; display: block; margin-top: -16px; margin-bottom: -14px;">
+    <strong style="font-size: 1.05rem; letter-spacing: 0.2px;">{{ config('app.name') }}</strong>
+</a>
                 </li>
             </ul>
 
             @auth
-                <ul>
-                    <li><a href="{{ route('inicio') }}">Inicio</a></li>
-                    <li><a href="{{ route('propietarios.index') }}">Propietarios</a></li>
-                    <li><a href="{{ route('mascotas.index') }}">Mascotas</a></li>
+                <ul class="nav-links">
+                    <li><a href="{{ route('inicio') }}" class="{{ request()->routeIs('inicio') ? 'activo' : '' }}">Inicio</a></li>
+                    <li><a href="{{ route('propietarios.index') }}" class="{{ request()->routeIs('propietarios.*') ? 'activo' : '' }}">Propietarios</a></li>
+                    <li><a href="{{ route('mascotas.index') }}" class="{{ request()->routeIs('mascotas.*') ? 'activo' : '' }}">Mascotas</a></li>
                     @if (auth()->user()->tieneRol('administrador'))
-                        <li><a href="{{ route('veterinarios.index') }}">Veterinarios</a></li>
-                        <li><a href="{{ route('usuarios.index') }}">Usuarios</a></li>
+                        <li><a href="{{ route('veterinarios.index') }}" class="{{ request()->routeIs('veterinarios.*') ? 'activo' : '' }}">Veterinarios</a></li>
+                        <li><a href="{{ route('usuarios.index') }}" class="{{ request()->routeIs('usuarios.*') ? 'activo' : '' }}">Usuarios</a></li>
                     @endif
-                    <li><a href="{{ route('citas.index') }}">Citas</a></li>
-                    <li><a href="{{ route('atenciones.index') }}">Atenciones</a></li>
+                    <li><a href="{{ route('citas.index') }}" class="{{ request()->routeIs('citas.*') ? 'activo' : '' }}">Citas</a></li>
+                    <li><a href="{{ route('atenciones.index') }}" class="{{ request()->routeIs('atenciones.*') ? 'activo' : '' }}">Atenciones</a></li>
                 </ul>
                 <ul>
                     <li><small>{{ auth()->user()->name }} · {{ auth()->user()->nombreRol() }}</small></li>
@@ -151,6 +193,7 @@
     <footer class="container" style="text-align: center; margin-top: 2.5rem; padding-bottom: 1.5rem;">
         <small style="color: #9ca3af;">Sistema de Gestión Veterinaria · Huellas &amp; Vida</small>
     </footer>
+
     <script>
     document.addEventListener('DOMContentLoaded', () => {
         // Detecta cualquier formulario de búsqueda GET en las vistas de listado
