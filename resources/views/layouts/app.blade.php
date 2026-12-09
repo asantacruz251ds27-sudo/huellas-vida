@@ -6,7 +6,7 @@
     <title>@yield('titulo', 'Inicio') · {{ config('app.name') }}</title>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@picocss/pico@2/css/pico.min.css">
 
-<style>
+    <style>
         :root,
         [data-theme="dark"],
         [data-theme="light"] {
@@ -46,7 +46,7 @@
             border-color: #8fbd5a !important;
         }
 
-        /* Botones secundarios (como "Veterinarios" en el inicio) en tono celeste del logo */
+        /* Botones secundarios en tono celeste del logo */
         button.secondary,
         [role="button"].secondary {
             background-color: #3d92a6 !important;
@@ -70,6 +70,12 @@
             color: #b8e3ec !important;
         }
 
+        /* Mantiene el título de la marca en blanco */
+        nav a.marca-nav,
+        nav a.marca-nav:hover {
+            color: #f3f4f6 !important;
+        }
+
         /* Etiquetas de estado (<mark>) */
         mark {
             background-color: rgba(126, 200, 217, 0.2) !important;
@@ -88,15 +94,23 @@
         }
 
         nav form   { margin: 0; }
-nav button { margin: 0; padding: .35rem .9rem; }
-
+        nav button { margin: 0; padding: .35rem .9rem; }
     </style>
-
 </head>
 <body>
     <header class="container">
         <nav>
-            <ul><li><strong>{{ config('app.name') }}</strong></li></ul>
+            <ul>
+                <li>
+                    <a href="{{ route('inicio') }}" class="marca-nav" style="text-decoration: none; display: inline-flex; align-items: center; gap: 0.5rem;">
+                        <strong>{{ config('app.name') }}</strong>
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="#6b5b7b" aria-hidden="true">
+                            <circle cx="11" cy="4" r="2"/><circle cx="18" cy="8" r="2"/><circle cx="20" cy="16" r="2"/>
+                            <path d="M9 10a5 5 0 0 1 5 5v3.5a3.5 3.5 0 0 1-6.84 1.045Q6.52 17.48 4.46 16.84A3.5 3.5 0 0 1 5.5 10Z"/>
+                        </svg>
+                    </a>
+                </li>
+            </ul>
 
             @auth
                 <ul>
@@ -134,8 +148,80 @@ nav button { margin: 0; padding: .35rem .9rem; }
         @yield('contenido')
     </main>
 
-    <footer class="container">
-        <small>DSI406 · Tecnología Backend · IES Túpac Amaru</small>
+    <footer class="container" style="text-align: center; margin-top: 2.5rem; padding-bottom: 1.5rem;">
+        <small style="color: #9ca3af;">Sistema de Gestión Veterinaria · Huellas &amp; Vida</small>
     </footer>
+    <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        // Detecta cualquier formulario de búsqueda GET en las vistas de listado
+        const form = document.querySelector('main form[method="GET"]');
+        const tabla = document.querySelector('main table');
+        if (!form || !tabla) return;
+
+        const inputs = form.querySelectorAll('input[type="text"], input[type="search"], input:not([type]), input[type="date"], select');
+        if (!inputs.length) return;
+
+        let temporizador = null;
+        let controlador = null;
+
+        const filtrarEnVivo = () => {
+            clearTimeout(temporizador);
+            temporizador = setTimeout(async () => {
+                if (controlador) controlador.abort();
+                controlador = new AbortController();
+
+                const params = new URLSearchParams(new FormData(form));
+                // Elimina parámetros vacíos para mantener la URL limpia
+                for (const [k, v] of [...params.entries()]) {
+                    if (!v.trim()) params.delete(k);
+                }
+
+                const query = params.toString();
+                const url = form.action + (query ? '?' + query : '');
+
+                try {
+                    const respuesta = await fetch(url, {
+                        signal: controlador.signal,
+                        headers: { 'X-Requested-With': 'XMLHttpRequest' }
+                    });
+                    const html = await respuesta.text();
+                    const doc = new DOMParser().parseFromString(html, 'text/html');
+
+                    // 1. Reemplaza el cuerpo de la tabla (o la tabla completa)
+                    const nuevaTabla = doc.querySelector('main table');
+                    if (nuevaTabla) {
+                        tabla.innerHTML = nuevaTabla.innerHTML;
+                    }
+
+                    // 2. Actualiza el subtítulo contador (ej. "40 propietarios encontrados")
+                    const subtituloActual = document.querySelector('main h1 + p');
+                    const subtituloNuevo = doc.querySelector('main h1 + p');
+                    if (subtituloActual && subtituloNuevo) {
+                        subtituloActual.innerHTML = subtituloNuevo.innerHTML;
+                    }
+
+                    // 3. Actualiza la paginación de abajo
+                    const navActual = document.querySelector('main nav[role="navigation"]');
+                    const navNuevo = doc.querySelector('main nav[role="navigation"]');
+                    if (navActual && navNuevo) {
+                        navActual.outerHTML = navNuevo.outerHTML;
+                    } else if (navActual && !navNuevo) {
+                        navActual.innerHTML = '';
+                    }
+
+                    // Actualiza la barra de direcciones del navegador sin recargar
+                    window.history.replaceState({}, '', url);
+                } catch (err) {
+                    if (err.name !== 'AbortError') console.error(err);
+                }
+            }, 250);
+        };
+
+        inputs.forEach(campo => {
+            campo.addEventListener('input', filtrarEnVivo);
+            campo.addEventListener('change', filtrarEnVivo);
+        });
+    });
+    </script>
 </body>
 </html>

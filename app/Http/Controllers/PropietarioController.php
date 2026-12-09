@@ -13,22 +13,38 @@ class PropietarioController extends Controller
      * Display a listing of the resource.
      */
     public function index(Request $request)
-    {
-        $buscar = trim($request->input('buscar', ''));
+{
+    $buscar = trim((string) $request->query('buscar', ''));
 
-        $propietarios = Propietario::query()
-            ->withCount('mascotas')
-            ->when($buscar, function ($consulta, $buscar) {
-                $consulta->where('dni', 'like', "$buscar%")
-                         ->orWhere('apellidos', 'ilike', "%$buscar%");
+    $propietarios = Propietario::withCount('mascotas')
+        ->when($buscar !== '', function ($query) use ($buscar) {
+            $query->where(function ($q) use ($buscar) {
+                $q->where('dni', 'ILIKE', "%{$buscar}%")
+                  ->orWhereRaw('unaccent(apellidos) ILIKE unaccent(?)', ["%{$buscar}%"])
+                  ->orWhereRaw('unaccent(nombres) ILIKE unaccent(?)', ["%{$buscar}%"]);
             })
-            ->orderBy('apellidos')
-            ->orderBy('nombres')
-            ->paginate(10)
-            ->withQueryString();
+            ->orderByRaw("
+                CASE
+                    WHEN dni ILIKE ? THEN 1
+                    WHEN unaccent(apellidos) ILIKE unaccent(?) THEN 2
+                    WHEN unaccent(nombres) ILIKE unaccent(?) THEN 3
+                    WHEN unaccent(apellidos) ILIKE unaccent(?) THEN 4
+                    ELSE 5
+                END
+            ", [
+                "{$buscar}%",
+                "{$buscar}%",
+                "{$buscar}%",
+                "% {$buscar}%",
+            ]);
+        })
+        ->orderBy('apellidos')
+        ->orderBy('nombres')
+        ->paginate(10)
+        ->withQueryString();
 
-        return view('propietarios.index', compact('propietarios', 'buscar'));
-    }
+    return view('propietarios.index', compact('propietarios', 'buscar'));
+}
 
     /**
      * Show the form for creating a new resource.
