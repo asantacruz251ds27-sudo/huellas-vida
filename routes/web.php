@@ -17,6 +17,8 @@ use App\Models\Propietario;
 use App\Models\User;
 use App\Models\Veterinario;
 
+use App\Http\Controllers\AgendaController;
+
 
 Route::middleware('guest')->group(function () {
     Route::get('/login', [SesionController::class, 'create'])
@@ -96,6 +98,6 @@ Route::middleware('auth')->group(function () {
         ->parameters(['atenciones' => 'atencion'])
         ->only(['index', 'show']);
     
-
+    Route::get('agenda', [AgendaController::class, 'index'])->name('agenda');
     
 });

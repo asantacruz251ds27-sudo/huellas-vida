@@ -170,6 +170,7 @@
                         <li><a href="{{ route('usuarios.index') }}" class="{{ request()->routeIs('usuarios.*') ? 'activo' : '' }}">Usuarios</a></li>
                     @endif
                     <li><a href="{{ route('citas.index') }}" class="{{ request()->routeIs('citas.*') ? 'activo' : '' }}">Citas</a></li>
+                    <li><a href="{{ route('agenda') }}">Agenda</a></li>
                     <li><a href="{{ route('atenciones.index') }}" class="{{ request()->routeIs('atenciones.*') ? 'activo' : '' }}">Atenciones</a></li>
                 </ul>
                 <ul>

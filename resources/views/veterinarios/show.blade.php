@@ -38,5 +38,9 @@
             </button>
         </form>
         <a href="{{ route('veterinarios.index') }}">Volver al listado</a>
+
+        <a href="{{ route('agenda', ['veterinario' => $veterinario->id]) }}"
+            role="button">Ver agenda</a>
+    
     </div>
 @endsection
