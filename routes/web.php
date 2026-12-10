@@ -72,6 +72,8 @@ Route::middleware('auth')->group(function () {
         Route::resource('usuarios', UsuarioController::class)
             ->parameters(['usuarios' => 'usuario'])
             ->except(['show']);
+
+        
     });
 
     // Administrador y veterinario
@@ -86,11 +88,14 @@ Route::middleware('auth')->group(function () {
         ->only(['index', 'show']);
     Route::resource('mascotas', MascotaController::class)
         ->only(['index', 'show']);
+    Route::patch('citas/{cita}/estado', [CitaController::class, 'cambiarEstado'])
+        ->name('citas.estado');
     Route::resource('citas', CitaController::class)
         ->only(['index', 'show']);
     Route::resource('atenciones', AtencionController::class)
         ->parameters(['atenciones' => 'atencion'])
         ->only(['index', 'show']);
+    
 
     
 });
