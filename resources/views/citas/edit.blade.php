@@ -3,16 +3,14 @@
 @section('titulo', 'Editar cita')
 
 @section('contenido')
-    <h1>Editar cita #{{ $cita->id }}</h1>
-
-    <form method="POST" action="{{ route('citas.update', $cita) }}">
+    <h1>Editar cita</h1>
+    <form method="POST" action="{{ route('citas.update', $cita) }}" novalidate>
         @csrf
         @method('PUT')
         @include('citas._form')
-
         <div class="acciones">
-            <button type="submit">Actualizar cita</button>
-            <a href="{{ route('citas.show', $cita) }}" class="secondary">Cancelar</a>
+            <button type="submit">Actualizar</button>
+            <a href="{{ route('citas.show', $cita) }}">Cancelar</a>
         </div>
     </form>
 @endsection

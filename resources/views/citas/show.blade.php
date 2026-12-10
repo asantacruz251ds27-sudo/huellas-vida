@@ -1,24 +1,47 @@
 @extends('layouts.app')
 
-@section('titulo', 'Detalle de cita')
+@section('titulo', 'Cita')
 
 @section('contenido')
-    <h1>Cita #{{ $cita->id }}</h1>
+    <h1>Cita del {{ $cita->fecha_hora->format('d/m/Y') }}
+        <small>{{ $cita->fecha_hora->format('H:i') }}
+               – {{ $cita->fecha_hora_fin->format('H:i') }}</small></h1>
 
-    <article>
-        <p><strong>Mascota:</strong> {{ $cita->mascota->nombre }}</p>
-        <p><strong>Propietario:</strong> {{ $cita->mascota->propietario->apellidos ?? '' }}, {{ $cita->mascota->propietario->nombres ?? '' }}</p>
-        <p><strong>Veterinario:</strong> {{ $cita->veterinario->apellidos }}, {{ $cita->veterinario->nombres }} ({{ $cita->veterinario->especialidad }})</p>
-        <p><strong>Horario:</strong> {{ $cita->fecha_hora->format('d/m/Y H:i') }} — {{ $cita->fecha_hora_fin->format('H:i') }}</p>
-        <p><strong>Motivo:</strong> {{ $cita->motivo }}</p>
-        <p><strong>Estado:</strong> <mark>{{ ucfirst($cita->estado) }}</mark></p>
-        @if ($cita->motivo_cancelacion)
-            <p><strong>Motivo de cancelación:</strong> {{ $cita->motivo_cancelacion }}</p>
-        @endif
-    </article>
+    <p><x-estado-cita :estado="$cita->estado" /></p>
+
+    <dl>
+        <dt>Mascota</dt>
+        <dd><a href="{{ route('mascotas.show', $cita->mascota) }}">
+            {{ $cita->mascota->nombre }} ({{ $cita->mascota->especie }})</a>
+            · Propietario: {{ $cita->mascota->propietario->apellidos }}, {{ $cita->mascota->propietario->nombres }}</dd>
+        <dt>Veterinario</dt>
+        <dd>{{ $cita->veterinario->nombres }} {{ $cita->veterinario->apellidos }}
+            · {{ $cita->veterinario->especialidad }}</dd>
+        <dt>Motivo</dt>
+        <dd>{{ $cita->motivo }}</dd>
+    </dl>
 
     <div class="acciones">
-        <a href="{{ route('citas.edit', $cita) }}" role="button">Editar cita</a>
-        <a href="{{ route('citas.index') }}" class="secondary">Volver al listado</a>
+        @can('cambiarEstado', $cita)
+            @foreach ($cita->transicionesPermitidas() as $nuevo)
+                <form method="POST" action="{{ route('citas.estado', $cita) }}"
+                    @if ($nuevo === 'cancelada')
+                        onsubmit="return confirm('¿Cancelar esta cita?')"
+                    @endif>
+                    @csrf
+                    @method('PATCH')
+                    <input type="hidden" name="estado" value="{{ $nuevo }}">
+                    <button type="submit"
+                        class="{{ $nuevo === 'cancelada' ? 'secondary' : '' }}">
+                        {{ \App\Models\Cita::ACCIONES[$nuevo] ?? ucfirst($nuevo) }}
+                    </button>
+                </form>
+            @endforeach
+        @endcan
+
+        @if ($cita->esEditable() && auth()->user()->tieneRol('administrador', 'recepcion'))
+            <a href="{{ route('citas.edit', $cita) }}" role="button">Editar</a>
+        @endif
+        <a href="{{ route('citas.index') }}">Volver al listado</a>
     </div>
 @endsection
