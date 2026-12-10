@@ -2,24 +2,6 @@
 
 namespace App\Http\Requests;
 
-use Illuminate\Foundation\Http\FormRequest;
-
-class StoreCitaRequest extends FormRequest
+class StoreCitaRequest extends CitaRequest
 {
-    public function authorize(): bool
-    {
-        return true;
-    }
-
-    public function rules(): array
-    {
-        return [
-            'mascota_id'     => ['required', 'exists:mascotas,id'],
-            'veterinario_id' => ['required', 'exists:veterinarios,id'],
-            'fecha_hora'     => ['required', 'date'],
-            'fecha_hora_fin' => ['required', 'date', 'after:fecha_hora'],
-            'motivo'         => ['required', 'string', 'max:200'],
-            'estado'         => ['nullable', 'in:pendiente,confirmada,atendida,cancelada'],
-        ];
-    }
 }

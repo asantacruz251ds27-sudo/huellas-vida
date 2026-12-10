@@ -30,6 +30,13 @@
     @endforelse
 
     <div class="acciones">
+
+        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+            <a href="{{ route('citas.create', ['mascota' => $mascota->id]) }}"
+            role="button">Programar cita</a>
+        @endif
+
+
         <a href="{{ route('mascotas.edit', $mascota) }}" role="button">Editar</a>
 
         <form method="POST" action="{{ route('mascotas.estado', $mascota) }}" style="margin:0;">

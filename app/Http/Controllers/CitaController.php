@@ -59,12 +59,48 @@ class CitaController extends Controller
 
     public function create(Request $request)
     {
-        //
+        $cita = new Cita([
+            'mascota_id'     => $request->query('mascota'),
+            'veterinario_id' => $request->query('veterinario'),
+        ]);
+
+        return view('citas.create', $this->datosFormulario(
+            $cita, $request->query('fecha'), $request->query('hora')));
     }
 
     public function store(StoreCitaRequest $request)
     {
-        //
+        $cita = Cita::create($this->datosDe($request) + ['estado' => 'pendiente']);
+
+        return redirect()->route('citas.show', $cita)
+            ->with('ok', 'Cita programada para el '
+                . $cita->fecha_hora->format('d/m/Y H:i') . '.');
+    }
+
+    private function datosFormulario(Cita $cita, ?string $fecha, ?string $hora): array
+    {
+        return [
+            'cita'         => $cita,
+            'mascotas'     => Mascota::with('propietario')->orderBy('nombre')->get(),
+            'veterinarios' => Veterinario::activos()->orderBy('apellidos')->get(),
+            'turnos'       => Cita::turnos(),
+            'fecha'        => $fecha,
+            'hora'         => $hora,
+        ];
+    }
+
+    private function datosDe(CitaRequest $request): array
+    {
+        $datos  = $request->validated();
+        $inicio = Carbon::parse($datos['fecha_hora']);
+
+        return [
+            'mascota_id'     => $datos['mascota_id'],
+            'veterinario_id' => $datos['veterinario_id'],
+            'fecha_hora'     => $inicio,
+            'fecha_hora_fin' => $inicio->copy()->addMinutes(Cita::DURACION_MINUTOS),
+            'motivo'         => $datos['motivo'],
+        ];
     }
 
     public function show(Cita $cita)

@@ -1,17 +1,17 @@
 @extends('layouts.app')
 
-@section('titulo', 'Registrar cita')
+@section('titulo', 'Programar cita')
 
 @section('contenido')
-    <h1>Registrar cita</h1>
+    <h1>Programar cita</h1>
+    <p>Cada cita dura {{ \App\Models\Cita::DURACION_MINUTOS }} minutos.</p>
 
-    <form method="POST" action="{{ route('citas.store') }}">
+    <form method="POST" action="{{ route('citas.store') }}" novalidate>
         @csrf
         @include('citas._form')
-
         <div class="acciones">
-            <button type="submit">Guardar cita</button>
-            <a href="{{ route('citas.index') }}" class="secondary">Cancelar</a>
+            <button type="submit">Programar</button>
+            <a href="{{ route('citas.index') }}">Cancelar</a>
         </div>
     </form>
 @endsection
