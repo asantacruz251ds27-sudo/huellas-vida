@@ -95,6 +95,7 @@
             display: grid;
             grid-template-columns: repeat(4, 1fr);
             gap: 1.1rem;
+            margin-bottom: 2.25rem;
         }
         .acceso-card {
             display: flex;
@@ -141,6 +142,42 @@
         <span class="rol-badge">{{ auth()->user()->nombreRol() }}</span>
     </div>
 
+    <h2 class="accesos-titulo">Accesos rápidos</h2>
+    <div class="accesos-grid">
+        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
+            <a href="{{ route('propietarios.create') }}" class="acceso-card">
+                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>
+                </svg>
+                <span>Nuevo propietario</span>
+            </a>
+
+            <a href="{{ route('mascotas.create') }}" class="acceso-card">
+                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="16"/><line x1="8" x2="16" y1="12" y2="12"/>
+                </svg>
+                <span>Nueva mascota</span>
+            </a>
+
+            <a href="{{ route('citas.create') }}" class="acceso-card">
+                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M10 16h4"/><path d="M12 14v4"/>
+                </svg>
+                <span>Nueva cita</span>
+            </a>
+        @endif
+
+        @if (auth()->user()->tieneRol('administrador', 'veterinario'))
+            <a href="{{ route('atenciones.create') }}" class="acceso-card">
+                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" x2="12" y1="18" y2="12"/><line x1="9" x2="15" y1="15" y2="15"/>
+                </svg>
+                <span>Nueva atención</span>
+            </a>
+        @endif
+    </div>
+
+    <h2 class="accesos-titulo">Módulos del sistema</h2>
     <div class="modulos-grid">
         <a href="{{ route('propietarios.index') }}" class="modulo-card">
             <div>
@@ -214,6 +251,20 @@
             <span class="modulo-arrow">&rarr;</span>
         </a>
 
+        <a href="{{ route('agenda') }}" class="modulo-card">
+            <div>
+                <div class="modulo-top">
+                    <svg class="modulo-icono" style="color: #84a96b;" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
+                        <circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/>
+                    </svg>
+                    <span class="modulo-contador">{{ \App\Models\Cita::delDia(today())->where('estado', '!=', 'cancelada')->count() }}</span>
+                </div>
+                <h3>Agenda del día</h3>
+                <p>Turnos por veterinario</p>
+            </div>
+            <span class="modulo-arrow">&rarr;</span>
+        </a>
+
         <a href="{{ route('atenciones.index') }}" class="modulo-card">
             <div>
                 <div class="modulo-top">
@@ -227,40 +278,5 @@
             </div>
             <span class="modulo-arrow">&rarr;</span>
         </a>
-    </div>
-
-    <h2 class="accesos-titulo">Accesos rápidos</h2>
-    <div class="accesos-grid">
-        @if (auth()->user()->tieneRol('administrador', 'recepcion'))
-            <a href="{{ route('propietarios.create') }}" class="acceso-card">
-                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><line x1="19" x2="19" y1="8" y2="14"/><line x1="22" x2="16" y1="11" y2="11"/>
-                </svg>
-                <span>Nuevo propietario</span>
-            </a>
-
-            <a href="{{ route('mascotas.create') }}" class="acceso-card">
-                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <circle cx="12" cy="12" r="10"/><line x1="12" x2="12" y1="8" y2="16"/><line x1="8" x2="16" y1="12" y2="12"/>
-                </svg>
-                <span>Nueva mascota</span>
-            </a>
-
-            <a href="{{ route('citas.create') }}" class="acceso-card">
-                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M8 2v4"/><path d="M16 2v4"/><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M3 10h18"/><path d="M10 16h4"/><path d="M12 14v4"/>
-                </svg>
-                <span>Nueva cita</span>
-            </a>
-        @endif
-
-        @if (auth()->user()->tieneRol('administrador', 'veterinario'))
-            <a href="{{ route('atenciones.create') }}" class="acceso-card">
-                <svg class="acceso-icono" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">
-                    <path d="M14.5 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7.5L14.5 2z"/><polyline points="14 2 14 8 20 8"/><line x1="12" x2="12" y1="18" y2="12"/><line x1="9" x2="15" y1="15" y2="15"/>
-                </svg>
-                <span>Nueva atención</span>
-            </a>
-        @endif
     </div>
 @endsection
