@@ -67,6 +67,21 @@ Todas las cuentas utilizan la contraseña **`password`**:
 
 
 
+## Módulo Citas · Permisos y Reglas de Negocio
+
+| Acción | Administrador | Veterinario | Recepción | RF / RN |
+|--------|:-------------:|:-----------:|:---------:|---------|
+| Ver citas (listado y ficha) | ✔ todas | ✔ solo las suyas | ✔ todas | RF13 |
+| Programar y editar citas | ✔ | ✖ | ✔ | RF10, RN02–RN04, RN06 |
+| Confirmar o cancelar | ✔ | ✔ solo las suyas | ✔ | RF12 |
+| Consultar la agenda del día | ✔ cualquier veterinario | ✔ la suya | ✔ cualquier veterinario | RF13 |
+
+### Reglas implementadas
+- **RN02:** Duración fija de 30 minutos por cita en turnos de 08:00 a 11:30 y rechazo de cruces por veterinario y mascota (RF11).
+- **RN03:** Solo se permiten citas en fechas y horas futuras (`America/Lima`).
+- **RN04:** Solo veterinarios activos pueden recibir citas nuevas o reasignadas.
+- **RN06:** Las citas atendidas o canceladas quedan bloqueadas para edición y cambios de estado.
+
 
 Autor: Angel Santa Cruz
 
